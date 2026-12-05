@@ -1,0 +1,27 @@
+<div class="root">
+  <nav class="sensor-toolbar" aria-label="Navegación de sensores">
+    <button pButton [label]="paused ? 'Reanudar lecturas' : 'Pausar lecturas'"
+      class="p-button-secondary" (click)="paused = !paused"></button>
+    <button pButton label="Gestionar sensores" class="p-button-success" routerLink="/sensores/configuracion"></button>
+    <app-volver-button />
+  </nav>
+
+  <div class="container">
+    <section class="average-temp" aria-labelledby="average-label">
+      <h2 id="average-label">Temperatura promedio</h2>
+      <p>{{ lastReadingAt === null ? '—' : (temperatura | number:'1.2-2') + ' °C' }}</p>
+      <small class="reading-age" [class.stale]="paused || ageSeconds >= 5">
+        @if (paused || ageSeconds >= 5) {
+          Lecturas desactualizadas · hace {{ ageSeconds }} s
+        } @else if (lastReadingAt !== null) {
+          Actualizado hace {{ ageSeconds }} s
+        } @else {
+          Esperando la primera lectura
+        }
+      </small>
+    </section>
+    @for (sensor of sensores; track sensor.basicName) {
+      <app-sensores-card [data]="sensor" />
+    }
+  </div>
+</div>

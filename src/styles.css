@@ -1,0 +1,22 @@
+@import "primeng/resources/themes/lara-light-blue/theme.css";
+@import "primeng/resources/primeng.css";
+@import "primeicons/primeicons.css";
+html, body{
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+:root {
+  --demo-surface: rgb(250 252 248 / 89%);
+  --demo-surface-border: 1px solid rgb(255 255 255 / 70%);
+}
+
+:where(a, button, select, input):focus-visible {
+  outline: 2px solid #247454;
+  outline-offset: 3px;
+}

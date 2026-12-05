@@ -1,0 +1,73 @@
+.root {
+  min-height: 100vh;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: url("../../../../../public/assets/Background.jpg") center / cover;
+}
+
+.toolbar, .content { max-width: 65rem; margin-inline: auto; }
+.toolbar { display: flex; justify-content: flex-end; margin-bottom: 1.25rem; }
+
+.content {
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border-radius: 20px;
+  background: var(--demo-surface); backdrop-filter: blur(8px);
+  color: #24332d;
+}
+
+header p, .fan-card p { margin: 0; }
+.feedback { min-height: 1.5rem; color: #266145; padding-top: .4rem; }
+.fan-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+
+.fan-card { background: rgb(255 255 255 / 63%); padding: 1rem; gap: 1rem; border-radius: 14px; }
+.fan-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: .75rem; }
+.fan-heading h2 { margin: 0 0 .25rem; }
+.fan-heading p { font-variant-numeric: tabular-nums; }
+
+.rotor-shell {
+  width: 8.5rem;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  align-self: center;
+  border: .45rem solid #cfd9d3;
+  border-radius: 50%;
+  background: #e9efeb;
+  color: #526c62;
+}
+
+.rotor-shell.running { color: #287046; }
+.rotor { position: relative; width: 90%; aspect-ratio: 1; }
+.running .rotor { animation: spin 2s linear infinite; }
+.rotor span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 39%;
+  height: 23%;
+  border-radius: 15% 85% 60% 45%;
+  background: currentColor;
+  transform-origin: left top;
+}
+.rotor span:nth-child(2) { transform: rotate(90deg); }
+.rotor span:nth-child(3) { transform: rotate(180deg); }
+.rotor span:nth-child(4) { transform: rotate(270deg); }
+.rotor b {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 25%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: .2rem solid #e9efeb;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.speed { display: grid; gap: .35rem; }
+.speed div { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
+.speed strong { font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.speed meter { width: 100%; height: 1rem; accent-color: #287046; }
+
+@keyframes spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .running .rotor { animation-name: none; } }
+@media (max-width: 650px) { .fan-grid { grid-template-columns: minmax(0, 1fr); } }

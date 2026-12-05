@@ -1,0 +1,56 @@
+.root {
+  min-height: 100vh;
+  padding: clamp(.75rem, 3vw, 2rem);
+  background: url("../../../../../public/assets/Background.jpg") center / cover;
+}
+
+.configuration {
+  max-width: 70rem;
+  margin-inline: auto;
+}
+
+.toolbar,
+.table-panel {
+  border: var(--demo-surface-border);
+  background: var(--demo-surface);
+  backdrop-filter: blur(8px);
+  border-radius: 16px;
+  box-shadow: 0 8px 26px rgb(24 50 36 / 12%);
+}
+
+.toolbar,
+.actions,
+.sensor-label {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+
+.toolbar {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: .75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.toolbar h1 {
+  margin: 0;
+  font-size: clamp(1.2rem, 3vw, 1.65rem);
+  line-height: 1.3;
+}
+
+.actions { flex-wrap: wrap; }
+.table-panel { overflow-x: auto; }
+table { width: 100%; min-width: 33rem; background: transparent; }
+th { background: rgb(229 239 232 / 75%) !important; }
+td { padding-block: .65rem; }
+tr.mat-mdc-row:hover { background: rgb(255 255 255 / 55%); }
+
+.sensor-label img {
+  width: 2.4rem;
+  height: 2.4rem;
+  object-fit: contain;
+}
+
+.area { color: #46594e; }
+.empty { padding: 1rem; }

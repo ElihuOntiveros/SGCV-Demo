@@ -1,0 +1,62 @@
+.page {
+  min-height: 100vh;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: url("../../../public/assets/Background.jpg") center / cover;
+}
+
+.panel {
+  max-width: 70rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: var(--demo-surface);
+  border: var(--demo-surface-border);
+  border-radius: 20px;
+  backdrop-filter: blur(8px);
+}
+
+.header, .controls, .branch {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+.header { justify-content: space-between; margin-bottom: 1rem; }
+.header h1 { font-size: clamp(1.5rem, 4vw, 2.2rem); margin: 0 0 .35rem; }
+p { margin: 0; }
+
+.flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(3, minmax(0, 1.45fr));
+  padding: 0;
+  margin: 1.5rem 0 1rem;
+  list-style: none;
+}
+
+.flow li { display: flex; min-width: 0; }
+.connector, .node { display: grid; align-content: center; text-align: center; gap: .4rem; }
+.connector { flex: 0 0 30%; font-size: .72rem; color: #45594e; }
+.node, .branch { padding: .75rem; border: 1px solid #bdcec2; border-radius: .75rem; background: #fcfdfa; }
+.node { width: 100%; min-height: 8.25rem; font-size: .85rem; }
+.node i, .branch i { font-size: 1.45rem; }
+.reached .node, .branch.reached { background: #def4e6; border-color: #408461; }
+[aria-current] .node { box-shadow: 0 0 0 2px #297550; }
+.branch { margin-top: .75rem; }
+.branch div { flex: 1 1 15rem; }
+.status { margin: 1rem 0; font-weight: 600; }
+.fan { position: relative; width: 2rem; aspect-ratio: 1; color: #287046; justify-self: center; }
+.fan b { position: absolute; top: 50%; left: 50%; width: 46%; height: 26%; background: currentColor; border-radius: 20% 80% 60% 35%; transform-origin: left top; }
+.fan b:nth-child(2) { transform: rotate(90deg); }
+.fan b:nth-child(3) { transform: rotate(180deg); }
+.fan b:nth-child(4) { transform: rotate(270deg); }
+.spinning { animation: spin 1s linear infinite; }
+
+@keyframes spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .spinning { animation: none; } }
+@media (max-width: 780px) {
+  .flow { grid-template-columns: 1fr; }
+  .flow li { flex-direction: column; }
+  .connector { flex: auto; padding-block: .45rem; }
+  .connector i { transform: rotate(90deg); }
+  .node { min-height: 6rem; }
+}

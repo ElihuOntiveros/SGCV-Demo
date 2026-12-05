@@ -1,0 +1,43 @@
+<div class="root">
+  <nav class="toolbar" aria-label="Navegación de ventilación">
+    <app-volver-button />
+  </nav>
+
+  <main class="content">
+    <header>
+      <h1>Ventilación</h1>
+      <p>Simulación · Objetivo de ejemplo: {{ target }} °C</p>
+      <p>La velocidad sugerida sube con la temperatura de la zona. Enciende cada ventilador para verla aplicada.</p>
+      <p class="feedback" role="status">{{ feedback }}</p>
+    </header>
+
+    <div class="fan-grid">
+      @for (fan of ventiladores; track fan.pin) {
+        @let suggested = suggestedSpeed(fan.temperature);
+        @let speed = fan.powered ? suggested : 0;
+        <mat-card class="fan-card">
+          <div class="fan-heading">
+            <div>
+              <h2>{{ fan.name }}</h2>
+              <p>{{ channelNames(fan.channels) }} · {{ fan.temperature | number:'1.2-2' }} °C</p>
+            </div>
+            <p-inputSwitch [ngModel]="fan.powered" [ariaLabel]="fan.name" (onChange)="turn($index + 1)" />
+          </div>
+
+          <div class="rotor-shell" [class.running]="fan.powered" aria-hidden="true">
+            <div class="rotor" [style.animation-duration.s]="75 / suggested">
+              <span></span><span></span><span></span><span></span>
+              <b></b>
+            </div>
+          </div>
+
+          <div class="speed">
+            <div><strong>{{ speed }} %</strong><span>{{ fan.powered ? 'Velocidad simulada' : 'Apagado' }}</span></div>
+            <meter min="0" max="100" [value]="speed" [attr.aria-label]="'Velocidad simulada de ' + fan.name"></meter>
+            <p>Sugerida para la zona: {{ suggested }} %</p>
+          </div>
+        </mat-card>
+      }
+    </div>
+  </main>
+</div>

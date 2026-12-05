@@ -1,0 +1,65 @@
+<main class="page">
+  <div class="panel">
+    <header class="header">
+      <div>
+        <h1>Cómo funciona SGCV</h1>
+        <p>Flujo del sistema original · representación simulada</p>
+      </div>
+      <a pButton label="Volver al inicio" routerLink="/home" class="p-button-secondary"></a>
+    </header>
+
+    <div class="controls" aria-label="Flujos de demostración">
+      <button pButton label="Simular lectura" icon="pi pi-play" (click)="play('reading')"
+        [class.p-button-outlined]="flow === 'command'" [attr.aria-pressed]="flow === 'reading'"></button>
+      <button pButton label="Simular orden" icon="pi pi-bolt" (click)="play('command')"
+        [class.p-button-outlined]="flow !== 'command'" [attr.aria-pressed]="flow === 'command'"></button>
+    </div>
+
+    <ol class="flow" [attr.aria-label]="flow === 'command' ? 'Recorrido de una orden' : 'Recorrido de una lectura'">
+      @for (node of nodes; track node.name) {
+        <li [class.reached]="$index <= step" [attr.aria-current]="$index === step ? 'step' : null">
+          @if (node.link) {
+            <div class="connector">
+              <i class="pi pi-arrow-right" aria-hidden="true"></i>
+              <span>{{ node.link }}</span>
+            </div>
+          }
+          <div class="node">
+            @if (flow === 'command' && $index === 3) {
+              <span class="fan" [class.spinning]="step === 3" aria-hidden="true"><b></b><b></b><b></b><b></b></span>
+            } @else {
+              <i class="pi {{ node.icon }}" aria-hidden="true"></i>
+            }
+            <strong>{{ node.name }}</strong>
+            <span>{{ node.detail }}</span>
+          </div>
+        </li>
+      }
+    </ol>
+
+    @if (flow !== 'command') {
+      <div class="branch" [class.reached]="step >= 2">
+        <i class="pi pi-database" aria-hidden="true"></i>
+        <div>
+          <strong>Node.js → PostgreSQL · histórico</strong>
+          <p>Desde Node.js se inicia el guardado en paralelo con el envío a Angular. La gráfica consulta esas lecturas por HTTP.</p>
+        </div>
+      </div>
+    } @else {
+      <p class="branch">Después del cambio, Angular consulta el estado que reporta el firmware. El código original no mide el giro físico.</p>
+    }
+
+    <p class="status" role="status">
+      @if (step >= 0) {
+        {{ nodes[step].name }} · {{ nodes[step].detail }}
+      } @else {
+        Elige un recorrido para ver cómo se conectan los componentes.
+      }
+    </p>
+
+    <nav class="controls" aria-label="Explorar la demo">
+      <a routerLink="/sensores">Ver lecturas en vivo</a>
+      <a routerLink="/ventilacion">Ver ventiladores animados</a>
+    </nav>
+  </div>
+</main>

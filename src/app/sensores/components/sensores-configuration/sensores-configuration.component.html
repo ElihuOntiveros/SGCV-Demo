@@ -1,0 +1,51 @@
+<main class="root">
+  <div class="configuration">
+    <header class="toolbar">
+      <h1>Gestionar sensores</h1>
+      <div class="actions">
+        <p-button label="Añadir sensor" icon="pi pi-plus" (onClick)="crear()" />
+        <p-button label="Volver" severity="contrast" routerLink="/sensores" />
+      </div>
+    </header>
+
+    <div class="table-panel" role="region" aria-label="Sensores registrados" tabindex="0">
+      <table mat-table [dataSource]="sensores">
+        <ng-container matColumnDef="ID">
+          <th mat-header-cell *matHeaderCellDef>ID</th>
+          <td mat-cell *matCellDef="let sensor">{{ sensor.id }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="Nombre sensor">
+          <th mat-header-cell *matHeaderCellDef>Sensor</th>
+          <td mat-cell *matCellDef="let sensor">
+            <div class="sensor-label">
+              @if (sensor.image) { <img [src]="sensor.image" alt="" /> }
+              <div><strong>{{ sensor.sensorName }}</strong>
+                @if (sensor.area) { <div class="area">{{ sensor.area }}</div> }
+              </div>
+            </div>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="Nombre en esp32">
+          <th mat-header-cell *matHeaderCellDef>Canal ESP32</th>
+          <td mat-cell *matCellDef="let sensor">{{ sensor.basicName }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="Acciones">
+          <th mat-header-cell *matHeaderCellDef>Acciones</th>
+          <td mat-cell *matCellDef="let sensor">
+            <div class="actions">
+              <p-button severity="primary" label="Editar" (onClick)="editar(sensor)" />
+              <p-button severity="danger" label="Eliminar" (onClick)="eliminar(sensor.id)" />
+            </div>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+        <tr *matNoDataRow><td class="empty" [attr.colspan]="displayedColumns.length">No hay sensores registrados. Usa «Añadir sensor» para asociar un canal.</td></tr>
+      </table>
+    </div>
+  </div>
+</main>

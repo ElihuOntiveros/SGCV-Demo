@@ -1,0 +1,156 @@
+.overlay {
+  position: relative;
+  background: #0000005f;
+  display: flex;
+  width: 100%;
+}
+
+.close-button {
+  position: absolute;
+  top: 1%;
+  right: 2%;
+  z-index: 1100;
+}
+
+.userCard {
+  height: 80vh;
+  width: 60vw;
+}
+
+.user-form {
+  background: #333333;
+  padding: 30px 20px;
+  border-radius: 12px;
+  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.5);
+  /* max-width: 400px; */
+  width: 90%;
+  text-align: center;
+}
+
+.user-form h3 {
+  margin-bottom: 10px;
+  font-size: 24px;
+  color:white;
+  font-weight: bold;
+  border-bottom: 2px solid #007bff;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+/*labels */
+.user-form label {
+  display: block;
+  font-size: 14px;
+  color: white;
+  margin-bottom: 8px;
+  text-align: left;
+  font-weight: 500;
+}
+
+/*inputs */
+.user-form input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+.user-form input:focus {
+  border-color: #007bff;
+  outline: none;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+/* Botones */
+.user-form button {
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #fff;
+  background-color: #007bff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-right: 10px;
+  transition: background-color 0.3s ease;
+}
+
+.user-form button:hover {
+  background-color: #0056b3;
+}
+
+.user-form button:last-child {
+  background-color: #dc3545;
+}
+
+.user-form button:last-child:hover {
+  background-color: #a71d2a;
+}
+
+.user-form div {
+  margin-bottom: 15px;
+}
+
+.user-form {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.userCard {
+  background-color: #ffffff; /* Fondo blanco para destacar */
+  border-radius: 15px; /* Bordes redondeados */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Sombra para darle profundidad */
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 400px; /* Ancho máximo para mantenerlo compacto */
+  font-family: 'Arial', sans-serif; /* Tipografía moderna */
+  text-align: center;
+}
+
+.userCard h1 {
+  color: #333333; /* Título en gris oscuro */
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.userCard div {
+  background-color: #f9f9f9; /* Fondo gris claro para destacar cada usuario */
+  border-radius: 10px;
+  padding: 10px;
+  margin: 10px 0;
+  text-align: left; /* Alinear el texto */
+}
+
+.userCard div p {
+  font-size: 18px;
+  color: #444444;
+  margin: 5px 0;
+}
+
+.userCard div span {
+  font-size: 16px;
+  color: #777777; /* Un gris más claro para el rol */
+}
+
+@media (max-width: 600px) {
+  .userCard {
+    padding: 15px;
+    margin: 15px;
+    max-width: 100%; /* Ajustar al ancho de la pantalla */
+  }
+
+  .userCard h1 {
+    font-size: 20px;
+  }
+
+  .userCard div p {
+    font-size: 16px;
+  }
+
+  .userCard div span {
+    font-size: 14px;
+  }
+}

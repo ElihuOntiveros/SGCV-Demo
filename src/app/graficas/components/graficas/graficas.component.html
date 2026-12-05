@@ -1,0 +1,37 @@
+<div class="container">
+  <nav class="chart-toolbar" aria-label="Controles del histórico">
+    <div class="chart-actions" aria-label="Rango de tiempo">
+      <button type="button" pButton label="Última hora" [attr.aria-pressed]="range === 'hour'"
+        [class.p-button-outlined]="range !== 'hour'" (click)="setRange('hour')"></button>
+      <button type="button" pButton label="Hoy" [attr.aria-pressed]="range === 'today'"
+        [class.p-button-outlined]="range !== 'today'" (click)="setRange('today')"></button>
+    </div>
+    <label>Sensor
+      <select [ngModel]="selectedSensor" (ngModelChange)="filter($event)">
+        <option [ngValue]="null">Todos los sensores</option>
+        @for (sensor of allSeries; track sensor.id) {
+          <option [ngValue]="sensor.id">{{ sensor.name }}</option>
+        }
+      </select>
+    </label>
+    <a routerLink="/sensores">Ver lecturas en vivo</a>
+    <app-volver-button />
+  </nav>
+
+  <section class="chart-panel" aria-label="Histórico de temperatura">
+    <ngx-charts-line-chart
+      [scheme]="colorScheme"
+      [legend]="true"
+      [xAxis]="true"
+      [yAxis]="true"
+      [showXAxisLabel]="true"
+      [showYAxisLabel]="true"
+      xAxisLabel="Hora"
+      yAxisLabel="Temperatura (°C)"
+      [xAxisTickFormatting]="formatHour"
+      [autoScale]="true"
+      [results]="series"
+      (select)="onSelect($event)"
+    />
+  </section>
+</div>

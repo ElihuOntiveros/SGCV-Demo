@@ -1,0 +1,72 @@
+.root {
+  min-height: 100vh;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: url("../../../../../public/assets/Background.jpg") center / cover;
+}
+
+.sensor-toolbar,
+.container {
+  max-width: 70rem;
+  margin-inline: auto;
+}
+
+.sensor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: 1.25rem;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.average-temp {
+  min-height: 150px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+  padding: 1.25rem;
+  border-radius: 20px;
+  background: var(--demo-surface); border: var(--demo-surface-border); backdrop-filter: blur(8px);
+  color: #333;
+}
+
+.average-temp h2 {
+  flex: 1 1 9rem;
+  margin: 0;
+  font-size: clamp(1.15rem, 2.1vw, 1.5rem);
+  font-weight: 500;
+}
+
+.average-temp p {
+  margin: 0;
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.reading-age {
+  flex-basis: 100%;
+  min-height: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.reading-age.stale {
+  color: #803600;
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

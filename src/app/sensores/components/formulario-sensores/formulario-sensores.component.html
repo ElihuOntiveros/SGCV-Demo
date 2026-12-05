@@ -1,0 +1,79 @@
+<div class="root">
+  <div>
+    <div class="sensor-preview" aria-label="Vista previa del sensor">
+      @if (sensor.image) {
+        <img [src]="sensor.image" alt="" />
+      }
+      <div>
+        <strong>{{ sensor.sensorName || 'Nombre del sensor' }}</strong>
+        <div>{{ sensor.area || 'Área del invernadero' }}</div>
+      </div>
+    </div>
+    <div>
+      <mat-form-field>
+        <mat-label>Nombre</mat-label>
+        <input matInput [(ngModel)]="sensor.sensorName" />
+      </mat-form-field>
+    </div>
+
+    <div class="area">
+      <mat-form-field>
+        <mat-label>Area</mat-label>
+        <input matInput [(ngModel)]="sensor.area" />
+      </mat-form-field>
+    </div>
+
+    <!-- <div class="imagen" style="margin-bottom: 20px">
+      <button mat-fab extended color="primary" (click)="triggerInput()">
+        Seleccionar imagen
+      </button>
+      <input
+        #selectImage
+        hidden
+        type="file"
+        (change)="onBasicUploadAuto($event)"
+      />
+    </div> -->
+
+    <div class="imagen">
+      <mat-form-field>
+        <mat-label>Icono del cultivo</mat-label>
+        <mat-select [(ngModel)]="sensor.image">
+          @for (icon of cropIcons; track icon.path) {
+          <mat-option [value]="icon.path">{{ icon.label }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="imagen">
+      <mat-form-field>
+        <mat-label>Sensor en el invernadero</mat-label>
+        <mat-select [(ngModel)]="sensor.basicName">
+          @for (s of sensoresEsp; track $index) {
+          <mat-option [value]="s.basicName">{{ s.basicName }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      @if (!sensor.id && !sensoresEsp.length) {
+        <p>Los tres canales ya están registrados. Elimina un registro para volver a asociar su canal.</p>
+      }
+    </div>
+
+    <div>
+      <div class="activeselect">
+        <label for="active"><h5 style="font-weight: bolder">Activo?</h5></label>
+        <p-inputSwitch id="active" [(ngModel)]="sensor.status" />
+      </div>
+    </div>
+
+    <div class="saveButton">
+      <p-button
+        [severity]="sensor.id ? 'primary':'success'"
+        [label]="sensor.id ? 'Guardar cambios':'Guardar'"
+        [disabled]="!sensoresEsp.length"
+        (onClick)="sensor.id ? editarSensor() :registrarSensor()"
+      />
+    </div>
+  </div>
+</div>

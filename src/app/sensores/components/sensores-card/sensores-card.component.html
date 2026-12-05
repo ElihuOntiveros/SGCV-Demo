@@ -1,0 +1,25 @@
+<mat-card class="root">
+  <div class="crop-image">
+    @if (selectedImage || sensor.image) {
+      <img [src]="selectedImage || sensor.image" alt="" />
+    } @else {
+      <button type="button" class="image-picker" (click)="triggerInput()" aria-label="Seleccionar imagen del sensor">
+        <img src="assets/inserteimagen.png" alt="" />
+      </button>
+      <input #hiddenInput type="file" accept="image/*" hidden (change)="handleFileInput($event)" />
+    }
+  </div>
+
+  <div class="info-container">
+    <div class="reading-row">
+      <p class="reading">{{ data.temperature | number:'1.2-2' }}&nbsp;°C</p>
+      <div class="status">
+        <span class="status-color" [class.active]="sensor.status"></span>
+        <span>{{ sensor.status ? 'Activo' : 'Inactivo' }}</span>
+      </div>
+    </div>
+    <p class="sensor-name">{{ sensor.sensorName || data.basicName }}</p>
+    <p class="sensor-area">{{ sensor.area }}</p>
+    <a routerLink="/graficas" [queryParams]="{ sensor: data.basicName }">Ver histórico</a>
+  </div>
+</mat-card>
